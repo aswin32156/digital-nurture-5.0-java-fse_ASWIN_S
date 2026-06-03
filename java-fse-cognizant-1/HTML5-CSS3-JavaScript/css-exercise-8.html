@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal - Box Model & Layout</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #f4f4f4; font-family: Arial, sans-serif; padding: 30px; }
+        .container { max-width: 800px; margin: auto; }
+        h1 { text-align: center; color: #333; margin-bottom: 30px; }
+
+        .eventCard {
+            background: white;
+            border: 3px solid #007bff;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        .eventCard h2 {
+            color: #333;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 8px;
+        }
+        .eventCard p { color: #555; line-height: 1.7; }
+
+        .box-demo {
+            width: 300px;
+            margin: 30px auto;
+            padding: 30px;
+            border: 5px solid #e74c3c;
+            background: #f9f9f9;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        input {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            width: 100%;
+            margin: 8px 0;
+            outline: 3px solid transparent;
+            transition: outline 0.3s;
+        }
+        input:focus {
+            border-color: #007bff;
+            outline: 3px solid rgba(0,123,255,0.3);
+        }
+
+        .box-hidden-visibility { visibility: hidden; background: #ffc107; padding: 15px; margin: 10px 0; border-radius: 6px; }
+        .box-hidden-display { display: none; background: #dc3545; padding: 15px; margin: 10px 0; border-radius: 6px; }
+        .box-visible { background: #28a745; color: white; padding: 15px; margin: 10px 0; border-radius: 6px; text-align: center; }
+
+        .label { font-weight: bold; margin-top: 20px; display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Local Community Event Portal</h1>
+
+        <div class="eventCard">
+            <h2>.eventCard - Box Model Demo</h2>
+            <p>Border: 3px solid #007bff | Padding: 25px | Margin: 25px 0 | Border-radius: 10px | Box-shadow applied. Inspect this element in DevTools to see the box model.</p>
+        </div>
+
+        <div class="box-demo">
+            Content Area<br>
+            <small>padding: 30px<br>border: 5px solid red<br>margin: 30px auto</small>
+        </div>
+
+        <label class="label">Form field with outline on focus:</label>
+        <input type="text" placeholder="Click here to see outline highlight">
+
+        <label class="label">visibility: hidden vs display: none:</label>
+        <div class="box-visible">This box is visible (display: block)</div>
+        <div class="box-hidden-visibility">This box is visibility: hidden (space still taken)</div>
+        <div class="box-hidden-display">This box is display: none (no space taken)</div>
+        <div class="box-visible">Notice the gap above? That's where visibility:hidden occupies space.</div>
+        <p style="color: #888; font-size: 0.9em; margin-top: 10px;">The red box has <strong>display: none</strong> — no space taken. The yellow box has <strong>visibility: hidden</strong> — space is still reserved.</p>
+    </div>
+</body>
+</html>

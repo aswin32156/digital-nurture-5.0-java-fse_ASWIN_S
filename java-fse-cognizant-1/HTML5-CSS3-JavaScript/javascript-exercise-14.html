@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery and JS Frameworks</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f4f4f4; padding: 30px; display: flex; justify-content: center; }
+        .container { max-width: 700px; width: 100%; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; margin-bottom: 20px; }
+        .card { background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .card h3 { color: #007bff; margin-bottom: 8px; }
+        .card p { color: #555; }
+        .controls { text-align: center; margin: 20px 0; }
+        .controls button { padding: 10px 25px; background: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; margin: 5px; }
+        .controls button:hover { background: #0056b3; }
+        .output { background: #e9ecef; padding: 15px; border-radius: 6px; margin-top: 15px; font-family: monospace; white-space: pre-wrap; }
+        .section-title { color: #333; margin: 25px 0 10px; border-bottom: 2px solid #007bff; padding-bottom: 5px; }
+    </style>
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>jQuery & JS Frameworks</h1>
+
+        <div class="section-title">jQuery DOM Manipulation</div>
+
+        <div id="eventsContainer">
+            <div class="card">
+                <h3>Summer Festival</h3>
+                <p>July 15, 2026 | City Park</p>
+            </div>
+            <div class="card">
+                <h3>Art Workshop</h3>
+                <p>August 5, 2026 | Community Center</p>
+            </div>
+            <div class="card">
+                <h3>Charity Run</h3>
+                <p>September 10, 2026 | Riverside Trail</p>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="fadeOutBtn">Fade Out Cards</button>
+            <button id="fadeInBtn">Fade In Cards</button>
+            <button id="registerBtn">Register (jQuery click)</button>
+            <button id="addCardBtn">Add New Card</button>
+        </div>
+
+        <div id="jqueryOutput" class="output">Click buttons above to see jQuery in action.</div>
+
+        <div class="section-title">Frameworks Comparison</div>
+        <div class="card" style="background: #e8f4fd;">
+            <h3>Benefit of Frameworks (React / Vue)</h3>
+            <p><strong>React:</strong> Component-based architecture — reusable UI components, virtual DOM for performance, one-way data flow, and a huge ecosystem.</p>
+            <p><strong>Vue:</strong> Progressive framework — easy to learn, reactive data binding, composable components, and excellent documentation.</p>
+            <p><strong>Key benefit over jQuery:</strong> Frameworks manage state and UI synchronization automatically, while jQuery requires manual DOM updates. For large-scale apps, frameworks improve maintainability and development speed.</p>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            $("#registerBtn").click(function() {
+                $("#jqueryOutput").text("✅ jQuery click handler: Registration button clicked!");
+            });
+
+            $("#fadeOutBtn").click(function() {
+                $(".card").fadeOut(500, function() {
+                    $("#jqueryOutput").text("✅ jQuery: Cards faded out.");
+                });
+            });
+
+            $("#fadeInBtn").click(function() {
+                $(".card").fadeIn(500, function() {
+                    $("#jqueryOutput").text("✅ jQuery: Cards faded in.");
+                });
+            });
+
+            $("#addCardBtn").click(function() {
+                var newCard = '<div class="card" style="display:none;">' +
+                    '<h3>New Event</h3>' +
+                    '<p>Added dynamically with jQuery.</p>' +
+                    '</div>';
+                $("#eventsContainer").append(newCard);
+                $(".card:last").fadeIn(500);
+                $("#jqueryOutput").text("✅ jQuery: New card added and faded in.");
+            });
+        });
+    </script>
+</body>
+</html>

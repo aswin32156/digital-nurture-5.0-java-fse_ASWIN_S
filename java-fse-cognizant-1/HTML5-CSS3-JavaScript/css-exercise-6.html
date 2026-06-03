@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal - Link & List Styling</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #f4f4f4; font-family: Arial, sans-serif; padding: 30px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; margin-bottom: 25px; text-align: center; }
+        h2 { color: #007bff; margin: 25px 0 10px; }
+
+        a:link { color: #007bff; text-decoration: none; font-weight: bold; }
+        a:visited { color: #6a0dad; }
+        a:hover { color: #ff6600; text-decoration: underline; background: #fff3cd; padding: 2px 4px; }
+        a:active { color: red; }
+
+        ul.nav-menu {
+            list-style-type: none;
+            background: #333;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        ul.nav-menu li {
+            display: inline;
+            margin: 0 20px;
+        }
+        ul.nav-menu li a { color: white; }
+        ul.nav-menu li a:hover { color: #ffcc00; background: transparent; }
+
+        ul.event-list {
+            list-style-type: square;
+            list-style-position: inside;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        ul.event-list li {
+            padding: 8px 0;
+            margin: 5px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 1.1em;
+        }
+        ul.event-list li:last-child { border-bottom: none; }
+
+        ol.steps-list {
+            list-style-type: decimal;
+            list-style-position: outside;
+            padding: 15px 15px 15px 35px;
+            background: #f0f8ff;
+            border-radius: 8px;
+        }
+        ol.steps-list li {
+            padding: 6px 0;
+            margin: 4px 0;
+            font-size: 1.05em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Local Community Event Portal</h1>
+
+        <ul class="nav-menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <h2>Link Pseudo-classes</h2>
+        <p><a href="https://example.com" target="_blank">Visit Example.com</a> (try :link, :hover, :active, :visited)</p>
+        <p><a href="#home">Internal Link</a> (same pseudo-classes apply)</p>
+
+        <h2>Styled Unordered List (square bullets)</h2>
+        <ul class="event-list">
+            <li>Summer Festival - July 15</li>
+            <li>Art Workshop - August 5</li>
+            <li>Charity Run - September 10</li>
+            <li>Food Fest - October 20</li>
+        </ul>
+
+        <h2>Styled Ordered List (decimal)</h2>
+        <ol class="steps-list">
+            <li>Browse available events</li>
+            <li>Click "Register" for your chosen event</li>
+            <li>Fill in your details</li>
+            <li>Receive confirmation email</li>
+        </ol>
+    </div>
+</body>
+</html>

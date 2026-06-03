@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Types, Operators & Template Literals</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; background: #f4f4f4; }
+        .container { max-width: 700px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        .output { background: #e9ecef; padding: 15px; border-radius: 6px; margin: 15px 0; white-space: pre-wrap; font-family: monospace; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Data Types, Operators & Template Literals</h1>
+
+        <button onclick="demoTypes()">Run Demo</button>
+        <button onclick="registerSeat()">Register (-- seats)</button>
+        <button onclick="cancelSeat()">Cancel (++ seats)</button>
+
+        <div id="output" class="output">Click "Run Demo" to start.</div>
+    </div>
+
+    <script>
+        const eventName = "Summer Festival";
+        const eventDate = "2026-07-15";
+        let seats = 10;
+
+        function demoTypes() {
+            const info = `Event: ${eventName}
+Date: ${eventDate}
+Available Seats: ${seats}
+Type of eventName: ${typeof eventName}
+Type of seats: ${typeof seats}
+Concatenated: ${eventName} on ${eventDate} has ${seats} seats left.`;
+
+            document.getElementById("output").textContent = info;
+        }
+
+        function registerSeat() {
+            if (seats > 0) {
+                seats--;
+                document.getElementById("output").textContent =
+                    `✅ Registered for ${eventName}. Seats left: ${seats}`;
+            } else {
+                document.getElementById("output").textContent = "❌ No seats available.";
+            }
+        }
+
+        function cancelSeat() {
+            seats++;
+            document.getElementById("output").textContent =
+                `↩️ Registration cancelled. Seats now: ${seats}`;
+        }
+    </script>
+</body>
+</html>

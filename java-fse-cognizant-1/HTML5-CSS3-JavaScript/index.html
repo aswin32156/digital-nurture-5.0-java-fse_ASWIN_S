@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal - CSS Exercises</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 30px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .portal-header {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 1000px;
+        }
+        .portal-header h1 { font-size: 2.2em; margin-bottom: 8px; }
+        .portal-header p { font-size: 1.1em; opacity: 0.9; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; width: 100%; max-width: 1000px; }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        .card .icon { font-size: 2.2em; margin-bottom: 10px; display: block; }
+        .card h3 { color: #007bff; margin-bottom: 8px; font-size: 1.1em; }
+        .card p { color: #666; font-size: 0.9em; line-height: 1.5; }
+        .card a { text-decoration: none; color: inherit; display: block; }
+        .card a:hover { color: inherit; }
+        .footer {
+            margin-top: 40px;
+            padding: 20px;
+            text-align: center;
+            color: #888;
+            font-size: 0.9em;
+            border-top: 1px solid #ddd;
+            width: 100%;
+            max-width: 1000px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-header">
+        <h1>Local Community Event Portal</h1>
+        <p>CSS Exercises - Learn by Building</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <a href="css-exercise-1.html">
+                <span class="icon">1</span>
+                <h3>Inline vs Internal vs External CSS</h3>
+                <p>Compare three CSS inclusion methods with inline, style tag, and external stylesheet.</p>
+            </a>
+        </div>
+
+        <div class="card">
+            <a href="css-exercise-2.html">
+                <span class="icon">2</span>
+                <h3>CSS Syntax & Comments</h3>
+                <p>Write clean, readable CSS with formatted rules and descriptive comments.</p>
+            </a>
+        </div>
+
+        <div class="card">
+            <a href="css-exercise-3.html">
+                <span class="icon">3</span>
+                <h3>Selectors Playground</h3>
+                <p>Universal, element, ID, class, and grouping selectors in action.</p>
+            </a>
+        </div>
+
+        <div class="card">
+            <a href="css-exercise-4.html">
+                <span class="icon">4</span>
+                <h3>Color & Background</h3>
+                <p>HEX, RGBA, background images, and gradient styling for branding.</p>
+            </a>
+        </div>
+
+        <div class="card">
+            <a href="css-exercise-5.html">
+                <span class="icon">5</span>
+                <h3>Typography</h3>
+                <p>Google Fonts, font-family, weight, text-transform, letter-spacing, and line-height.</p>
+            </a>
+        </div>
+
+        <div class="card">
+            <a href="css-exercise-6.html">
+                <span class="icon">6</span>
+                <h3>Link & List Styling</h3>
+                <p>Pseudo-classes for links, custom list markers, and navigation menus.</p>
+            </a>
+        </div>
+
+        <div class="card">
+            <a href="css-exercise-7.html">
+                <span class="icon">7</span>
+                <h3>Table Styling</h3>
+                <p>Borders, padding, zebra striping, and collapsed borders for admin tables.</p>
+            </a>
+        </div>
+
+        <div class="card">
+            <a href="css-exercise-8.html">
+                <span class="icon">8</span>
+                <h3>Box Model & Layout</h3>
+                <p>Margin, padding, border, outline, and visibility vs display behavior.</p>
+            </a>
+        </div>
+
+        <div class="card">
+            <a href="css-exercise-9.html">
+                <span class="icon">9</span>
+                <h3>Multiple Columns</h3>
+                <p>CSS3 multi-column layout for newspaper-style community bulletins.</p>
+            </a>
+        </div>
+
+        <div class="card">
+            <a href="css-exercise-10.html">
+                <span class="icon">10</span>
+                <h3>Responsive Design</h3>
+                <p>Media queries, Flexbox, viewport units, and mobile-first breakpoints.</p>
+            </a>
+        </div>
+
+        <div class="card">
+            <a href="css-exercise-11.html">
+                <span class="icon">11</span>
+                <h3>Debug & Test</h3>
+                <p>DevTools device toolbar, live style inspection, Network tab, and console.</p>
+            </a>
+        </div>
+    </div>
+
+    <div class="footer">
+        Local Community Event Portal &mdash; CSS Styling Exercises
+    </div>
+
+</body>
+</html>

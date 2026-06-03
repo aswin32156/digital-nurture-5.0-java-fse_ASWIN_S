@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal - CSS Syntax and Comments</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; text-align: center; margin-bottom: 20px; }
+        .description {
+            color: #555;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .code-block {
+            background: #1e1e2e;
+            color: #cdd6f4;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            margin: 15px 0;
+            border-left: 4px solid #007bff;
+            font-size: 0.9em;
+            line-height: 1.7;
+        }
+        .code-block .comment { color: #6c7086; }
+        .code-block .selector { color: #89b4fa; }
+        .code-block .property { color: #a6e3a1; }
+        .code-block .value { color: #f9e2af; }
+        .cta-button {
+            background-color: #007BFF;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        .cta-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CSS Syntax &amp; Comments</h1>
+        <p class="description">Clean, well-commented CSS styles our community event portal. Open the source to see descriptive comments above every rule.</p>
+
+        <div class="code-block">
+<span class="comment">/* ===== Main CTA Button ===== */</span>
+<span class="comment">/* Used on event registration pages */</span>
+<span class="selector">.cta-button</span> {
+    <span class="property">background-color</span>: <span class="value">#007BFF</span>;
+    <span class="property">color</span>: <span class="value">white</span>;
+    <span class="property">padding</span>: <span class="value">12px 30px</span>;
+    <span class="property">border</span>: <span class="value">none</span>;
+    <span class="property">border-radius</span>: <span class="value">6px</span>;
+    <span class="property">font-weight</span>: <span class="value">bold</span>;
+    <span class="property">cursor</span>: <span class="value">pointer</span>;
+}
+
+<span class="selector">.cta-button:hover</span> {
+    <span class="property">background-color</span>: <span class="value">#0056b3</span>;
+}
+        </div>
+
+        <button class="cta-button" onclick="alert('Registration submitted!')">Register for Event</button>
+
+        <p style="margin-top: 20px; color: #888;">Every CSS section in this portal is labeled with comments (e.g. /* Header styles */, /* Event card styles */).</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working with Forms</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: linear-gradient(135deg, #667eea, #764ba2); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 30px; }
+        .form-container { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); width: 100%; max-width: 500px; }
+        h2 { text-align: center; color: #333; margin-bottom: 25px; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #555; }
+        input, select { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 6px; font-size: 1em; }
+        input:focus, select:focus { border-color: #667eea; outline: none; }
+        button { width: 100%; padding: 14px; background: #667eea; color: white; border: none; border-radius: 6px; font-size: 1.1em; cursor: pointer; font-weight: bold; }
+        button:hover { background: #5a67d8; }
+        .error-msg { color: red; font-size: 0.85em; display: none; margin-top: 4px; }
+        .success-msg { margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 6px; color: #2e7d32; font-weight: bold; text-align: center; display: none; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Event Registration</h2>
+
+        <form id="regForm" novalidate>
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                <div class="error-msg" id="nameError">Name is required.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                <div class="error-msg" id="emailError">Valid email is required.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="eventSelect">Select Event</label>
+                <select id="eventSelect" name="event" required>
+                    <option value="">-- Choose Event --</option>
+                    <option value="Summer Festival">Summer Festival</option>
+                    <option value="Art Workshop">Art Workshop</option>
+                    <option value="Charity Run">Charity Run</option>
+                </select>
+                <div class="error-msg" id="eventError">Please select an event.</div>
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <div class="success-msg" id="successMsg"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById("regForm");
+        const successMsg = document.getElementById("successMsg");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const elements = form.elements;
+            const name = elements["name"].value.trim();
+            const email = elements["email"].value.trim();
+            const selectedEvent = elements["event"].value;
+
+            let isValid = true;
+
+            const nameErr = document.getElementById("nameError");
+            const emailErr = document.getElementById("emailError");
+            const eventErr = document.getElementById("eventError");
+
+            nameErr.style.display = "none";
+            emailErr.style.display = "none";
+            eventErr.style.display = "none";
+            successMsg.style.display = "none";
+
+            if (!name) { nameErr.style.display = "block"; isValid = false; }
+            if (!email || !email.includes("@")) { emailErr.style.display = "block"; isValid = false; }
+            if (!selectedEvent) { eventErr.style.display = "block"; isValid = false; }
+
+            if (isValid) {
+                successMsg.style.display = "block";
+                successMsg.innerHTML = "✅ Thank you, " + name + "!<br>You are registered for <strong>" + selectedEvent + "</strong>.<br>A confirmation will be sent to " + email + ".";
+                form.reset();
+            }
+        });
+    </script>
+</body>
+</html>

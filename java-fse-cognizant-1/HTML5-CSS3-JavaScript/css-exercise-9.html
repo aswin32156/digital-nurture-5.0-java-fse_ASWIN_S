@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal - Multiple Columns</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #f4f4f4; font-family: Georgia, 'Times New Roman', serif; padding: 30px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; text-align: center; margin-bottom: 10px; font-size: 2.2em; }
+        .date { text-align: center; color: #888; margin-bottom: 30px; font-style: italic; }
+
+        .news-article {
+            column-count: 2;
+            column-gap: 30px;
+            column-rule: 1px solid gray;
+            text-align: justify;
+            line-height: 1.8;
+        }
+        .news-article h2 {
+            column-span: all;
+            color: #007bff;
+            margin: 15px 0;
+            font-size: 1.5em;
+            text-align: left;
+        }
+        .news-article p {
+            margin-bottom: 15px;
+            color: #444;
+            font-size: 1.05em;
+        }
+        .news-article .highlight-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin-bottom: 15px;
+            break-inside: avoid;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Community Bulletin</h1>
+        <p class="date">June 2, 2026 &bull; Weekly Edition</p>
+
+        <div class="news-article">
+            <h2>Summer Festival Returns with Bigger Lineup</h2>
+            <p>The annual Summer Festival is back and bigger than ever! Scheduled for July 15, this year's event will feature over 30 live performances across three stages, a dedicated kids' zone, and a gourmet food court showcasing local cuisine.</p>
+            <p>Organizers have announced that tickets are now available online at a 15% early-bird discount. Residents are encouraged to register early as last year's event sold out in record time.</p>
+
+            <div class="highlight-box">
+                <strong>Did you know?</strong> Over 500 residents participated in community events last quarter, a 20% increase from the previous year.
+            </div>
+
+            <h2>Community Art Workshop Series</h2>
+            <p>Starting August 5, the city council will host a series of weekend art workshops at the Community Center. Participants can explore painting, pottery, and digital art under the guidance of professional local artists.</p>
+            <p>All materials are provided free of charge. Spaces are limited to 30 participants per session, so early registration is recommended.</p>
+
+            <h2>Charity Run to Support Local Schools</h2>
+            <p>The annual Charity Run will take place on September 10. This year's proceeds will support local school sports programs. Participants can choose between a 5K run or a 2K family walk.</p>
+            <p>Registration is $10 for adults and free for children under 12. Every participant receives a commemorative T-shirt and medal.</p>
+        </div>
+    </div>
+</body>
+</html>

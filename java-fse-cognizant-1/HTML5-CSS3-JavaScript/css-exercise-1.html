@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal - CSS Inline vs Internal vs External</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f8ff;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h1 { text-align: center; color: #333; margin-bottom: 25px; }
+        h2 { color: #333; margin: 20px 0 10px; }
+
+        .method-cards {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .method-card {
+            flex: 1;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .card-inline { background: #ffe0e0; border: 2px solid #ff6b6b; }
+        .card-internal { background: #d4edda; border: 2px solid #28a745; }
+        .card-external { background: #cce5ff; border: 2px solid #007bff; }
+        .method-card h3 { color: #333; margin-bottom: 10px; font-size: 1em; }
+        .method-card p { color: #555; font-size: 0.9em; line-height: 1.5; }
+
+        .demo-section {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 25px;
+        }
+        .demo-section p { margin: 8px 0; }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Inline vs Internal vs External CSS</h1>
+
+        <div class="method-cards">
+            <div class="method-card card-inline">
+                <h3>Inline CSS</h3>
+                <p>Applied directly using the <code>style</code> attribute. Highest specificity, least reusable.</p>
+                <div style="margin-top:10px; padding:8px; background:#ff6b6b; color:white; border-radius:6px;">Inline styled box</div>
+            </div>
+            <div class="method-card card-internal">
+                <h3>Internal CSS</h3>
+                <p>Defined in <code>&lt;style&gt;</code> tags in the document head. Per-page scope.</p>
+                <div style="margin-top:10px; padding:8px; background:#28a745; color:white; border-radius:6px;">Internal styled box</div>
+            </div>
+            <div class="method-card card-external">
+                <h3>External CSS</h3>
+                <p>Separate <code>.css</code> file linked via <code>&lt;link&gt;</code>. Best for reuse across pages.</p>
+                <div style="margin-top:10px; padding:8px; background:#007bff; color:white; border-radius:6px;">External styled box</div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Live Demo</h2>
+            <p style="color: red; font-weight: bold;">Summer Festival - Early Bird Registration Open! (Inline style - red)</p>
+            <p style="color: green; font-weight: bold;">Upcoming Event: Art Workshop (Internal CSS - green)</p>
+            <p style="color: blue; font-weight: bold;">Event Spotlight: Charity Run (External CSS - blue via styles.css)</p>
+            <hr>
+            <p>Join us for the Community Food Fest! <strong style="color:red;">Inline</strong> style applied.</p>
+            <p>Welcome to the Local Community Event Portal. <strong style="color:green;">Internal</strong> CSS styles the body.</p>
+            <p>Browse all events, register, and connect with your community. <strong style="color:blue;">External</strong> styles.css handles reusable styles.</p>
+        </div>
+    </div>
+</body>
+</html>

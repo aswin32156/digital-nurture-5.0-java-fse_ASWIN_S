@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debugging with Chrome DevTools</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f4f4f4; padding: 30px; display: flex; flex-direction: column; align-items: center; }
+        h1 { color: #333; margin-bottom: 30px; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 600px; width: 100%; margin-bottom: 20px; }
+        .card h2 { color: #007bff; margin-bottom: 15px; }
+        .card p { color: #555; line-height: 1.6; }
+        .card button { padding: 10px 25px; background: #007bff; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px; margin-right: 10px; }
+        .card button:hover { background: #0056b3; }
+        .card input { padding: 10px; border: 2px solid #ddd; border-radius: 6px; width: 120px; margin-right: 10px; }
+        .output-box { margin-top: 15px; padding: 15px; background: #e9ecef; border-radius: 6px; min-height: 30px; }
+        .hint { background: #fff3cd; padding: 15px; border-radius: 6px; margin-top: 15px; font-size: 0.9em; border-left: 4px solid #ffc107; }
+        code { background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-family: monospace; }
+    </style>
+</head>
+<body>
+
+    <h1>Chrome DevTools Debugging Demo</h1>
+
+    <div class="card">
+        <h2>1. Inspect Element</h2>
+        <p id="inspectTarget">Right-click this paragraph and select <strong>"Inspect"</strong> to edit its styles live in the DevTools Styles panel.</p>
+        <div class="hint">Try changing the color, font-size, or background-color.</div>
+    </div>
+
+    <div class="card">
+        <h2>2. Console Tab</h2>
+        <button onclick="logToConsole()">Log Message</button>
+        <button onclick="logObject()">Log Object</button>
+        <button onclick="clearConsole()">Clear Console</button>
+        <div class="hint">Open DevTools Console (F12) to see the output.</div>
+    </div>
+
+    <div class="card">
+        <h2>3. Breakpoints & Variables</h2>
+        <input type="number" id="num1" placeholder="Num 1" value="10">
+        <input type="number" id="num2" placeholder="Num 2" value="5">
+        <button onclick="calculateSum()">Calculate Sum</button>
+        <div id="sumOutput" class="output-box">Result will appear here.</div>
+        <div class="hint">Open Sources tab, set a breakpoint inside <code>calculateSum()</code>, then click the button. Watch variables change.</div>
+    </div>
+
+    <div class="card">
+        <h2>4. Script Error</h2>
+        <button onclick="triggerError()">Trigger Error</button>
+        <div class="hint">Check the Console tab to see the error message and stack trace.</div>
+    </div>
+
+    <script>
+        function logToConsole() {
+            console.log('Button clicked at: ' + new Date().toLocaleTimeString());
+            console.log('User Agent: ' + navigator.userAgent);
+        }
+
+        function logObject() {
+            var prefs = {
+                theme: 'light',
+                fontSize: 'medium',
+                lastEvent: 'Summer Festival',
+                registered: true
+            };
+            console.log('Preferences Object:', prefs);
+            console.table(prefs);
+        }
+
+        function clearConsole() {
+            console.clear();
+            console.log('Console cleared!');
+        }
+
+        function calculateSum() {
+            var a = parseInt(document.getElementById('num1').value);
+            var b = parseInt(document.getElementById('num2').value);
+            var sum = a + b;
+            var output = document.getElementById('sumOutput');
+            output.innerHTML = a + ' + ' + b + ' = <strong>' + sum + '</strong>';
+        }
+
+        function triggerError() {
+            try {
+                var x = someUndefinedFunction();
+            } catch (e) {
+                console.error('Error caught:', e.message);
+                console.log('Stack trace:', e.stack);
+                alert('Error logged to console. Check Console tab (F12).');
+            }
+        }
+    </script>
+
+</body>
+</html>

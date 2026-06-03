@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditionals, Loops & Error Handling</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; background: #f4f4f4; }
+        .container { max-width: 700px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        .event-card { border: 1px solid #ddd; border-radius: 6px; padding: 12px; margin: 8px 0; display: flex; justify-content: space-between; }
+        .event-card.full { background: #f8d7da; border-color: #dc3545; }
+        .event-card.past { background: #eee; color: #999; }
+        .event-card.available { background: #d4edda; border-color: #28a745; }
+        .output { background: #e9ecef; padding: 15px; border-radius: 6px; margin: 15px 0; font-family: monospace; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Conditionals, Loops & Error Handling</h1>
+        <button onclick="displayEvents()">Show Valid Events</button>
+        <div id="eventList"></div>
+        <div id="log" class="output">Click the button.</div>
+    </div>
+
+    <script>
+        const events = [
+            { name: "Summer Festival", date: "2026-07-15", seats: 250 },
+            { name: "Art Workshop", date: "2026-08-05", seats: 30 },
+            { name: "Charity Run", date: "2026-09-10", seats: 0 },
+            { name: "Past Festival", date: "2025-06-01", seats: 100 },
+            { name: "Jazz Night", date: "2026-06-25", seats: 80 }
+        ];
+
+        function displayEvents() {
+            const today = new Date();
+            const list = document.getElementById("eventList");
+            const log = document.getElementById("log");
+            list.innerHTML = "";
+            let output = "";
+
+            events.forEach(function(event) {
+                try {
+                    const eventDate = new Date(event.date);
+
+                    if (isNaN(eventDate.getTime())) {
+                        throw new Error(`Invalid date for ${event.name}`);
+                    }
+
+                    let statusClass = "available";
+                    let statusText = "✅ Available";
+
+                    if (eventDate < today) {
+                        statusClass = "past";
+                        statusText = "⏰ Past Event";
+                    } else if (event.seats <= 0) {
+                        statusClass = "full";
+                        statusText = "❌ Full";
+                    }
+
+                    const card = document.createElement("div");
+                    card.className = "event-card " + statusClass;
+                    card.innerHTML = `<span><strong>${event.name}</strong> — ${event.date}</span><span>${statusText} (${event.seats} seats)</span>`;
+                    list.appendChild(card);
+
+                    output += `✓ Processed: ${event.name}\n`;
+
+                } catch (err) {
+                    output += `✗ Error: ${err.message}\n`;
+                }
+            });
+
+            log.textContent = output;
+        }
+    </script>
+</body>
+</html>

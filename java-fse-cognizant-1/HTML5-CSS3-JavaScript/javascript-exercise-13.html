@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debugging and Testing</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f4f4f4; padding: 30px; }
+        .container { max-width: 700px; margin: auto; }
+        h1 { text-align: center; color: #333; margin-bottom: 20px; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .card h2 { color: #007bff; margin-bottom: 10px; }
+        .card p { color: #555; line-height: 1.6; }
+        .card button { padding: 10px 25px; background: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; margin-top: 10px; margin-right: 10px; }
+        .card button:hover { background: #0056b3; }
+        .hint { background: #fff3cd; padding: 15px; border-radius: 6px; margin-top: 15px; border-left: 4px solid #ffc107; font-size: 0.9em; }
+        .output { background: #e9ecef; padding: 15px; border-radius: 6px; margin-top: 15px; font-family: monospace; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Debugging and Testing</h1>
+
+        <div class="card">
+            <h2>1. Console Logging</h2>
+            <button onclick="debugFormSubmission()">Simulate Form Submit</button>
+            <div class="output" id="consoleLog">Click to see console output.</div>
+            <div class="hint">Open F12 > Console tab to see detailed step-by-step logs.</div>
+        </div>
+
+        <div class="card">
+            <h2>2. Breakpoints Demo</h2>
+            <button onclick="calculateWithBreakpoint(10, 5)">Calculate (10 + 5)</button>
+            <div class="output" id="breakpointOutput">Set a breakpoint inside calculateWithBreakpoint() in Sources tab, then click.</div>
+            <div class="hint">F12 > Sources > Find this function, click line number to set a breakpoint, then click the button.</div>
+        </div>
+
+        <div class="card">
+            <h2>3. Network & Fetch Debug</h2>
+            <button onclick="debugFetch()">Test Fetch Request</button>
+            <div class="output" id="fetchOutput">Check the Network tab to inspect the request payload.</div>
+            <div class="hint">F12 > Network tab > Click "Test Fetch Request" > Look for the POST request.</div>
+        </div>
+    </div>
+
+    <script>
+        function debugFormSubmission() {
+            console.log("=== Form Submission Debug ===");
+            console.log("Step 1: Form validation started");
+
+            const name = "John Doe";
+            const email = "john@example.com";
+            const eventName = "Summer Festival";
+
+            console.log("Step 2: Captured form values:");
+            console.log("  name:", name);
+            console.log("  email:", email);
+            console.log("  event:", eventName);
+
+            if (name && email && eventName) {
+                console.log("Step 3: Validation passed");
+                console.log("Step 4: Sending data to server...");
+                console.log("  Payload:", { name: name, email: email, event: eventName });
+                console.log("Step 5: Server responded with success (200)");
+            } else {
+                console.error("Step 3: Validation FAILED");
+            }
+
+            document.getElementById("consoleLog").textContent = "✅ Logged to console. Check F12 > Console tab.";
+        }
+
+        function calculateWithBreakpoint(a, b) {
+            console.log("calculateWithBreakpoint called with:", a, b);
+
+            var sum = a + b;
+            var product = a * b;
+            var message = "Sum: " + sum + ", Product: " + product;
+
+            console.log("Result:", message);
+
+            document.getElementById("breakpointOutput").textContent = message;
+
+            return { sum: sum, product: product };
+        }
+
+        function debugFetch() {
+            const output = document.getElementById("fetchOutput");
+            output.textContent = "Sending fetch request... Check Network tab.";
+
+            const data = { name: "Test User", email: "test@example.com", event: "Debug Session" };
+
+            console.log("=== Fetch Debug ===");
+            console.log("Request payload:", JSON.stringify(data, null, 2));
+
+            fetch("https://jsonplaceholder.typicode.com/posts", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            })
+            .then(function(response) {
+                console.log("Response status:", response.status);
+                return response.json();
+            })
+            .then(function(result) {
+                console.log("Response data:", result);
+                output.textContent = "✅ Fetch successful. Status: 201, ID: " + result.id;
+                output.className = "output";
+                output.style.cssText = "background: #d4edda; color: #155724;";
+            })
+            .catch(function(err) {
+                console.error("Fetch error:", err);
+                output.textContent = "❌ Fetch failed: " + err.message;
+                output.style.cssText = "background: #f8d7da; color: #721c24;";
+            });
+        }
+    </script>
+</body>
+</html>

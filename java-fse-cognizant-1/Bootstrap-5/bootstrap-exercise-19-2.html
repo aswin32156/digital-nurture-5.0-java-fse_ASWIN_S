@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 19.2 - Customize Bootstrap with Sass</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 class="text-center mb-4">Customize Bootstrap with Sass</h1>
+
+        <div class="card">
+            <div class="card-header">
+                <h5>Override Bootstrap Variables</h5>
+            </div>
+            <div class="card-body">
+                <p>Create a <code>_variables.scss</code> or add overrides before importing Bootstrap:</p>
+                <pre class="bg-dark text-light p-3 rounded"><code>// 1. Override Bootstrap variables
+$primary: #ff6600;          // Change primary to orange
+$border-radius: 0.5rem;     // Change border radius
+
+// 2. Import Bootstrap (with overrides applied)
+@import "node_modules/bootstrap/scss/bootstrap";
+
+// 3. Your custom styles
+body {
+    background: #f0f0f0;
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Before Customization</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Default Bootstrap:</p>
+                        <ul>
+                            <li><code>$primary: #0d6efd</code> (blue)</li>
+                            <li><code>$border-radius: 0.375rem</code></li>
+                            <li><code>$font-family-base</code> (system)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 border-warning">
+                    <div class="card-header bg-warning">
+                        <h5 class="mb-0">After Customization</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Customized:</p>
+                        <ul>
+                            <li><code>$primary: #ff6600</code> (orange)</li>
+                            <li><code>$border-radius: 0.5rem</code></li>
+                            <li>Custom font, spacing, etc.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-success mt-4">
+            <h5>Full custom.scss example:</h5>
+            <pre class="bg-dark text-light p-3 rounded mt-2"><code>// Custom variables
+$primary: #ff6600;
+$secondary: #6c757d;
+$success: #28a745;
+$border-radius: 0.5rem;
+$font-family-base: 'Segoe UI', Arial, sans-serif;
+
+// Custom theme colors
+$custom-colors: (
+    "brand": #ff6600,
+);
+
+// Import Bootstrap
+@import "node_modules/bootstrap/scss/bootstrap";
+
+// Additional custom styles
+.hero-section {
+    background: $primary;
+    color: white;
+    padding: 4rem 0;
+}
+
+// Compile: npx sass custom.scss custom.css</code></pre>
+        </div>
+
+        <div class="text-center mt-3 mb-4">
+            <button class="btn btn-primary">Primary Button (default blue)</button>
+            <button class="btn btn-primary" style="background:#ff6600;border-color:#ff6600;">Custom Primary (orange)</button>
+        </div>
+    </div>
+</body>
+</html>

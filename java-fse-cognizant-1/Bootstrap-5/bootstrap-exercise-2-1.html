@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 2.1 - Bootstrap Directory Structure</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .folder-list { list-style: none; padding-left: 0; }
+        .folder-list li { padding: 8px 12px; margin: 4px 0; border-radius: 6px; background: #f8f9fa; }
+        .folder-list .dir { font-weight: bold; color: #0d6efd; }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <h1>Bootstrap Directory Structure</h1>
+        <p class="lead">When you download Bootstrap, the folder structure looks like this:</p>
+
+        <div class="row">
+            <div class="col-md-6">
+                <h3>bootstrap/</h3>
+                <ul class="folder-list">
+                    <li><span class="dir">css/</span> &mdash; Compiled CSS files (bootstrap.css, bootstrap.min.css, bootstrap-grid.css, bootstrap-reboot.css, bootstrap-utilities.css)</li>
+                    <li><span class="dir">js/</span> &mdash; JavaScript plugins (bootstrap.js, bootstrap.min.js, bootstrap.bundle.js, bootstrap.bundle.min.js)</li>
+                    <li><span class="dir">icons/</span> &mdash; Bootstrap Icons SVG files (available separately as bootstrap-icons)</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header"><strong>Folder Purposes</strong></div>
+                    <div class="card-body">
+                        <p><strong>css/</strong> - Contains all stylesheets. Use bootstrap.min.css for production.</p>
+                        <p><strong>js/</strong> - Contains JavaScript plugins. bootstrap.bundle.min.js includes Popper.js.</p>
+                        <p><strong>icons/</strong> - Contains Bootstrap Icons in SVG format for use in UI.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Handling</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f4f4f4; padding: 30px; }
+        .container { max-width: 800px; margin: auto; }
+        h1 { text-align: center; color: #333; margin-bottom: 20px; }
+        .filters { text-align: center; margin-bottom: 20px; }
+        .filters select, .filters input { padding: 10px; border: 2px solid #ddd; border-radius: 6px; font-size: 1em; margin: 5px; }
+        .filters select:focus, .filters input:focus { border-color: #007bff; outline: none; }
+        .event-grid { display: flex; flex-wrap: wrap; gap: 20px; }
+        .event-card {
+            background: white; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 20px; flex: 1 1 calc(50% - 20px); border-left: 5px solid #007bff;
+        }
+        .event-card h3 { color: #333; margin-bottom: 8px; }
+        .event-card p { color: #555; margin-bottom: 5px; }
+        .event-card button { padding: 8px 20px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; margin-top: 8px; }
+        .event-card button:hover { background: #218838; }
+        .event-card button:disabled { background: #aaa; cursor: not-allowed; }
+        #status { text-align: center; margin-top: 20px; padding: 15px; background: #e9ecef; border-radius: 6px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Event Handling</h1>
+
+        <div class="filters">
+            <select id="categoryFilter" onchange="filterEvents()">
+                <option value="All">All Categories</option>
+                <option value="Festival">Festival</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Music">Music</option>
+                <option value="Sports">Sports</option>
+            </select>
+            <input type="text" id="searchInput" placeholder="Quick search by name..." onkeydown="searchEvents()">
+        </div>
+
+        <div id="eventContainer" class="event-grid"></div>
+        <div id="status">Use the filters above to explore events.</div>
+    </div>
+
+    <script>
+        const events = [
+            { name: "Summer Festival", date: "2026-07-15", seats: 250, category: "Festival" },
+            { name: "Art Workshop", date: "2026-08-05", seats: 30, category: "Workshop" },
+            { name: "Charity Run", date: "2026-09-10", seats: 120, category: "Sports" },
+            { name: "Jazz Night", date: "2026-06-25", seats: 80, category: "Music" },
+            { name: "Baking Workshop", date: "2026-07-20", seats: 20, category: "Workshop" },
+            { name: "Rock Concert", date: "2026-08-15", seats: 0, category: "Music" }
+        ];
+
+        function renderEvents(filtered) {
+            const container = document.getElementById("eventContainer");
+            container.innerHTML = "";
+
+            filtered.forEach(function(ev) {
+                const card = document.createElement("div");
+                card.className = "event-card";
+                card.innerHTML = "<h3>" + ev.name + "</h3>" +
+                    "<p><strong>Date:</strong> " + ev.date + "</p>" +
+                    "<p><strong>Category:</strong> " + ev.category + "</p>" +
+                    "<p><strong>Seats:</strong> " + ev.seats + "</p>" +
+                    "<button onclick=\"registerEvent('" + ev.name + "')\"" +
+                    (ev.seats <= 0 ? " disabled" : "") + ">" +
+                    (ev.seats > 0 ? "Register" : "Full") + "</button>";
+                container.appendChild(card);
+            });
+        }
+
+        function filterEvents() {
+            const category = document.getElementById("categoryFilter").value;
+            const filtered = category === "All"
+                ? events
+                : events.filter(function(e) { return e.category === category; });
+            renderEvents(filtered);
+            document.getElementById("status").textContent = "Showing " + filtered.length + " event(s).";
+        }
+
+        function searchEvents() {
+            const query = document.getElementById("searchInput").value.toLowerCase();
+            const filtered = events.filter(function(e) {
+                return e.name.toLowerCase().includes(query);
+            });
+            renderEvents(filtered);
+        }
+
+        function registerEvent(name) {
+            for (var i = 0; i < events.length; i++) {
+                if (events[i].name === name && events[i].seats > 0) {
+                    events[i].seats--;
+                    document.getElementById("status").textContent = "✅ Registered for " + name + "!";
+                    filterEvents();
+                    return;
+                }
+            }
+            document.getElementById("status").textContent = "❌ Registration failed.";
+        }
+
+        window.onload = function() { renderEvents(events); };
+    </script>
+</body>
+</html>

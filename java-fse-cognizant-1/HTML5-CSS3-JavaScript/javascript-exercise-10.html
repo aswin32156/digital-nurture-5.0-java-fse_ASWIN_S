@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern JavaScript Features (ES6+)</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; background: #f4f4f4; }
+        .container { max-width: 700px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; text-align: center; margin-bottom: 20px; }
+        .output { background: #e9ecef; padding: 15px; border-radius: 6px; margin: 15px 0; font-family: monospace; white-space: pre-wrap; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; margin: 5px; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Modern JavaScript Features (ES6+)</h1>
+
+        <button onclick="demoLetConst()">let / const / default params</button>
+        <button onclick="demoDestructuring()">Destructuring</button>
+        <button onclick="demoSpread()">Spread Operator</button>
+
+        <div id="output" class="output">Click a button.</div>
+    </div>
+
+    <script>
+        function formatEvent(name = "Untitled Event", date = "TBD", seats = 0) {
+            return `${name} on ${date} — ${seats} seats available`;
+        }
+
+        function demoLetConst() {
+            const eventName = "Summer Festival";
+            const eventDate = "2026-07-15";
+            let seats = 100;
+            seats -= 5;
+
+            const msg = `const: eventName = "${eventName}"
+const: eventDate = "${eventDate}"
+let: seats = ${seats}
+
+Default params demo:
+${formatEvent("Jazz Night", "2026-06-25", 80)}
+${formatEvent("Workshop", "2026-08-05")}
+${formatEvent()}`;
+
+            document.getElementById("output").textContent = msg;
+        }
+
+        function demoDestructuring() {
+            const event = { name: "Art Workshop", date: "2026-08-05", seats: 30, category: "Workshop" };
+            const { name, date, seats, category } = event;
+
+            const msg = `Destructured from object:
+name: ${name}
+date: ${date}
+seats: ${seats}
+category: ${category}
+
+Array destructuring:
+`;
+            const tags = ["Family", "Outdoor", "Free"];
+            const [first, second, third] = tags;
+            const msg2 = msg + `first: ${first}
+second: ${second}
+third: ${third}`;
+
+            document.getElementById("output").textContent = msg2;
+        }
+
+        function demoSpread() {
+            const originalEvents = [
+                { name: "Summer Festival", category: "Festival" },
+                { name: "Jazz Night", category: "Music" }
+            ];
+
+            const cloned = [...originalEvents];
+            cloned.push({ name: "Art Workshop", category: "Workshop" });
+
+            let msg = "Original (unchanged):\n";
+            originalEvents.forEach(function(e) { msg += `  ${e.name} (${e.category})\n`; });
+            msg += "\nCloned + new (using spread):\n";
+            cloned.forEach(function(e) { msg += `  ${e.name} (${e.category})\n`; });
+
+            document.getElementById("output").textContent = msg;
+        }
+    </script>
+</body>
+</html>

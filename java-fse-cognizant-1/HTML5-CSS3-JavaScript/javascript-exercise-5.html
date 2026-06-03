@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objects and Prototypes</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; background: #f4f4f4; }
+        .container { max-width: 700px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        .output { background: #e9ecef; padding: 15px; border-radius: 6px; margin: 15px 0; font-family: monospace; white-space: pre-wrap; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; margin: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Objects and Prototypes</h1>
+
+        <button onclick="demoEventClass()">Create Events</button>
+        <button onclick="checkAvailability()">Check Availability</button>
+        <button onclick="listObjectEntries()">List Object Entries</button>
+
+        <div id="output" class="output">Click a button.</div>
+    </div>
+
+    <script>
+        class Event {
+            constructor(name, date, seats, category) {
+                this.name = name;
+                this.date = date;
+                this.seats = seats;
+                this.category = category;
+            }
+
+            checkAvailability() {
+                return this.seats > 0;
+            }
+        }
+
+        Event.prototype.getInfo = function() {
+            return `${this.name} | ${this.date} | ${this.category} | Seats: ${this.seats}`;
+        };
+
+        const eventsList = [];
+
+        function demoEventClass() {
+            eventsList.length = 0;
+            eventsList.push(new Event("Summer Festival", "2026-07-15", 250, "Festival"));
+            eventsList.push(new Event("Art Workshop", "2026-08-05", 0, "Workshop"));
+            eventsList.push(new Event("Jazz Night", "2026-06-25", 80, "Music"));
+
+            let msg = "Events created:\n";
+            eventsList.forEach(function(e) { msg += `  ${e.getInfo()}\n`; });
+            document.getElementById("output").textContent = msg;
+        }
+
+        function checkAvailability() {
+            let msg = "Availability Check:\n";
+            eventsList.forEach(function(e) {
+                msg += `  ${e.name}: ${e.checkAvailability() ? "✅ Available" : "❌ Sold Out"}\n`;
+            });
+            document.getElementById("output").textContent = msg;
+        }
+
+        function listObjectEntries() {
+            if (eventsList.length === 0) {
+                document.getElementById("output").textContent = "Create events first!";
+                return;
+            }
+            const entries = Object.entries(eventsList[0]);
+            let msg = `Entries for "${eventsList[0].name}":\n`;
+            entries.forEach(function(entry) {
+                msg += `  ${entry[0]}: ${entry[1]}\n`;
+            });
+            document.getElementById("output").textContent = msg;
+        }
+    </script>
+</body>
+</html>

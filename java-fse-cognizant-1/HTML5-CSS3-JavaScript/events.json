@@ -1,0 +1,62 @@
+[
+    {
+        "id": 1,
+        "name": "Summer Festival",
+        "date": "2026-07-15",
+        "category": "Festival",
+        "location": "City Park",
+        "seats": 250,
+        "fee": 25,
+        "image": "https://placehold.co/300x200?text=Summer+Festival"
+    },
+    {
+        "id": 2,
+        "name": "Art Workshop",
+        "date": "2026-08-05",
+        "category": "Workshop",
+        "location": "Community Center",
+        "seats": 30,
+        "fee": 15,
+        "image": "https://placehold.co/300x200?text=Art+Workshop"
+    },
+    {
+        "id": 3,
+        "name": "Charity Run",
+        "date": "2026-09-10",
+        "category": "Sports",
+        "location": "Riverside Trail",
+        "seats": 120,
+        "fee": 10,
+        "image": "https://placehold.co/300x200?text=Charity+Run"
+    },
+    {
+        "id": 4,
+        "name": "Jazz Night",
+        "date": "2026-06-25",
+        "category": "Music",
+        "location": "Downtown Hall",
+        "seats": 80,
+        "fee": 20,
+        "image": "https://placehold.co/300x200?text=Jazz+Night"
+    },
+    {
+        "id": 5,
+        "name": "Baking Workshop",
+        "date": "2026-07-20",
+        "category": "Workshop",
+        "location": "Community Kitchen",
+        "seats": 20,
+        "fee": 12,
+        "image": "https://placehold.co/300x200?text=Baking+Workshop"
+    },
+    {
+        "id": 6,
+        "name": "Rock Concert",
+        "date": "2026-08-15",
+        "category": "Music",
+        "location": "Amphitheater",
+        "seats": 0,
+        "fee": 35,
+        "image": "https://placehold.co/300x200?text=Rock+Concert"
+    }
+]

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functions, Scope & Closures</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; background: #f4f4f4; }
+        .container { max-width: 700px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        .output { background: #e9ecef; padding: 15px; border-radius: 6px; margin: 15px 0; font-family: monospace; white-space: pre-wrap; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; margin: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Functions, Scope & Closures</h1>
+
+        <button onclick="showAllEvents()">Show All Events</button>
+        <button onclick="showMusicEvents()">Show Music Events</button>
+        <button onclick="showWorkshopEvents()">Show Workshop Events</button>
+        <button onclick="showTotalRegistrations()">Total Registrations (Closure)</button>
+
+        <div id="output" class="output">Click a button.</div>
+    </div>
+
+    <script>
+        const events = [
+            { name: "Summer Festival", category: "Festival", seats: 250 },
+            { name: "Art Workshop", category: "Workshop", seats: 30 },
+            { name: "Charity Run", category: "Sports", seats: 120 },
+            { name: "Jazz Night", category: "Music", seats: 80 },
+            { name: "Baking Workshop", category: "Workshop", seats: 20 },
+            { name: "Rock Concert", category: "Music", seats: 0 }
+        ];
+
+        function addEvent(name, category) {
+            events.push({ name: name, category: category, seats: 10 });
+            return `Added: ${name}`;
+        }
+
+        function filterEventsByCategory(category, callback) {
+            const filtered = events.filter(function(e) { return e.category === category; });
+            callback(filtered);
+        }
+
+        function registrationTracker() {
+            let total = 0;
+            return function(category) {
+                total++;
+                return `Total registrations across all categories: ${total}`;
+            };
+        }
+
+        const trackRegistration = registrationTracker();
+
+        function displayResult(msg) { document.getElementById("output").textContent = msg; }
+
+        function showAllEvents() {
+            let msg = "All Events:\n";
+            events.forEach(function(e) { msg += `  - ${e.name} (${e.category}) [${e.seats} seats]\n`; });
+            displayResult(msg);
+        }
+
+        function showMusicEvents() {
+            filterEventsByCategory("Music", function(filtered) {
+                let msg = "Music Events:\n";
+                filtered.forEach(function(e) { msg += `  - ${e.name} [${e.seats} seats]\n`; });
+                displayResult(msg);
+            });
+        }
+
+        function showWorkshopEvents() {
+            filterEventsByCategory("Workshop", function(filtered) {
+                let msg = "Workshop Events:\n";
+                filtered.forEach(function(e) { msg += `  - ${e.name} [${e.seats} seats]\n`; });
+                displayResult(msg);
+            });
+        }
+
+        function showTotalRegistrations() {
+            var msg = trackRegistration("Festival");
+            msg += "\n" + trackRegistration("Workshop");
+            msg += "\n" + trackRegistration("Music");
+            displayResult(msg);
+        }
+    </script>
+</body>
+</html>

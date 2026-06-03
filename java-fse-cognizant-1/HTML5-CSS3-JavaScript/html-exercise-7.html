@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Invite with Media Events</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f4f4f4; padding: 30px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        h1 { color: #333; margin-bottom: 10px; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; max-width: 700px; width: 100%; }
+        video { width: 100%; max-width: 640px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        #statusMsg { margin-top: 20px; padding: 15px; border-radius: 6px; font-weight: bold; }
+        .ready { background: #d4edda; color: #155724; }
+        .loading { background: #fff3cd; color: #856404; }
+        .form-section { margin-top: 30px; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 500px; width: 100%; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input { width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 6px; }
+        button { padding: 12px 30px; background: #007bff; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <h1>Event Promo Video</h1>
+
+    <div class="container">
+        <video id="eventVideo" width="640" controls oncanplay="videoReady()">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            <source src="https://www.w3schools.com/html/mov_bbb.ogg" type="video/ogg">
+            Your browser does not support video playback.
+        </video>
+        <div id="statusMsg" class="loading">Loading video...</div>
+    </div>
+
+    <div class="form-section">
+        <h2>Quick Registration</h2>
+        <form>
+            <div class="form-group">
+                <label for="regName">Full Name</label>
+                <input type="text" id="regName" placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+                <label for="regEmail">Email</label>
+                <input type="email" id="regEmail" placeholder="Enter your email">
+            </div>
+            <button type="submit" onclick="return submitForm()">Register</button>
+        </form>
+        <p style="margin-top: 10px; color: #888; font-size: 0.85em;">Type in the name field and try closing the tab to see the warning.</p>
+    </div>
+
+    <script>
+        function videoReady() {
+            var msg = document.getElementById('statusMsg');
+            msg.innerHTML = 'Video ready to play!';
+            msg.className = 'ready';
+        }
+
+        window.onbeforeunload = function(e) {
+            var name = document.getElementById('regName').value;
+            if (name.trim() !== '') {
+                e.preventDefault();
+                e.returnValue = 'You have unsaved changes. Are you sure you want to leave?';
+                return e.returnValue;
+            }
+        };
+
+        function submitForm() {
+            alert('Registration submitted!');
+            return false;
+        }
+    </script>
+
+</body>
+</html>

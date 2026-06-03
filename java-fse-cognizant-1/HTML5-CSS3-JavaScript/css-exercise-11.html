@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal - Debug & Test with DevTools</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 30px; }
+        .container { max-width: 800px; margin: auto; }
+        h1 { text-align: center; color: #333; margin-bottom: 30px; }
+
+        .card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .card h2 { color: #007bff; margin-bottom: 10px; }
+        .card p { color: #555; line-height: 1.6; }
+        .card button { padding: 10px 25px; background: #007bff; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .card button:hover { background: #0056b3; }
+        .card button.warning { background: #ffc107; color: #333; }
+        .card button.warning:hover { background: #e0a800; }
+        .card .hint { background: #fff3cd; padding: 12px; border-radius: 6px; margin-top: 12px; font-size: 0.9em; border-left: 4px solid #ffc107; }
+        .device-sim { background: #e9ecef; padding: 10px; border-radius: 4px; font-family: monospace; text-align: center; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Local Community Event Portal - Debug & Test</h1>
+
+        <div class="card">
+            <h2>1. Device Toolbar - Test Responsive Events</h2>
+            <p>Press <strong>F12</strong> &gt; Toggle Device Toolbar (<strong>Ctrl+Shift+M</strong>) to see how the event portal looks on phones, tablets, and desktops.</p>
+            <div class="device-sim">Current viewport: <span id="vpDisplay"></span></div>
+            <div class="hint">Watch event cards stack vertically on smaller screens. The external <code>styles.css</code> has media queries for responsiveness.</div>
+        </div>
+
+        <div class="card">
+            <h2>2. Inspect Event Card Styles Live</h2>
+            <p id="styleTarget">Right-click an event card or this paragraph and select <strong>Inspect</strong>. In the Styles panel, tweak colors, font sizes, or padding live to find the perfect design.</p>
+            <div class="hint">Changes are temporary — refresh to reset to the original styles.</div>
+        </div>
+
+        <div class="card">
+            <h2>3. Network Tab - Verify CSS Loaded</h2>
+            <p>Open <strong>F12</strong> &gt; <strong>Network</strong> tab and reload the page. You'll see <code>styles.css</code> loaded as an external resource.</p>
+            <div class="hint">Check Status 200 — if it fails, the portal will lose all external styling.</div>
+        </div>
+
+        <div class="card">
+            <h2>4. Console - Event Portal Debugging</h2>
+            <button onclick="logDebugInfo()">Log Portal Info</button>
+            <button class="warning" onclick="simulateWarning()">Test Warning</button>
+            <div class="hint">Open Console tab (F12) to see portal debug messages.</div>
+        </div>
+    </div>
+
+    <script>
+        function updateViewport() {
+            var el = document.getElementById('vpDisplay');
+            if (el) el.textContent = window.innerWidth + 'x' + window.innerHeight;
+        }
+        window.addEventListener('resize', updateViewport);
+        updateViewport();
+
+        function logDebugInfo() {
+            console.log('Event Portal loaded at: ' + new Date().toLocaleTimeString());
+            console.log('Viewport: ' + window.innerWidth + 'x' + window.innerHeight);
+            console.log('Device Pixel Ratio: ' + window.devicePixelRatio);
+        }
+
+        function simulateWarning() {
+            console.warn('Layout warning: Check your event card media queries for mobile.');
+            console.log('Hint: Resize the browser to test responsive breakpoints on event cards.');
+        }
+    </script>
+</body>
+</html>

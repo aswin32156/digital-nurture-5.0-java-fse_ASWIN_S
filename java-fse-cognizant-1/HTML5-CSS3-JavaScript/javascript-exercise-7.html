@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f4f4f4; padding: 30px; }
+        .container { max-width: 800px; margin: auto; }
+        h1 { text-align: center; color: #333; margin-bottom: 20px; }
+        .controls { text-align: center; margin-bottom: 20px; }
+        .controls button { padding: 10px 25px; background: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; margin: 5px; font-weight: bold; }
+        .controls button:hover { background: #0056b3; }
+        .event-grid { display: flex; flex-wrap: wrap; gap: 20px; }
+        .event-card {
+            background: white; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 20px; flex: 1 1 calc(50% - 20px); border-left: 5px solid #007bff;
+        }
+        .event-card h3 { color: #333; margin-bottom: 8px; }
+        .event-card p { color: #555; margin-bottom: 5px; }
+        .event-card .register-btn { padding: 8px 20px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+        .event-card .register-btn:hover { background: #218838; }
+        .event-card .register-btn:disabled { background: #aaa; cursor: not-allowed; }
+        #status { text-align: center; margin-top: 20px; padding: 15px; border-radius: 6px; font-weight: bold; background: #e9ecef; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>DOM Manipulation</h1>
+        <div class="controls">
+            <button onclick="renderEvents()">Render Events</button>
+        </div>
+        <div id="eventContainer" class="event-grid"></div>
+        <div id="status">Click "Render Events" to display event cards.</div>
+    </div>
+
+    <script>
+        const eventData = [
+            { name: "Summer Festival", date: "2026-07-15", seats: 250, category: "Festival" },
+            { name: "Art Workshop", date: "2026-08-05", seats: 30, category: "Workshop" },
+            { name: "Charity Run", date: "2026-09-10", seats: 120, category: "Sports" },
+            { name: "Jazz Night", date: "2026-06-25", seats: 0, category: "Music" }
+        ];
+
+        function renderEvents() {
+            const container = document.querySelector("#eventContainer");
+            container.innerHTML = "";
+            const status = document.getElementById("status");
+
+            eventData.forEach(function(ev) {
+                const card = document.createElement("div");
+                card.className = "event-card";
+
+                const title = document.createElement("h3");
+                title.textContent = ev.name;
+
+                const dateP = document.createElement("p");
+                dateP.innerHTML = "<strong>Date:</strong> " + ev.date;
+
+                const seatsP = document.createElement("p");
+                seatsP.innerHTML = "<strong>Seats:</strong> " + ev.seats;
+
+                const btn = document.createElement("button");
+                btn.className = "register-btn";
+                btn.textContent = ev.seats > 0 ? "Register" : "Full";
+                btn.disabled = ev.seats <= 0;
+
+                btn.addEventListener("click", function() {
+                    if (ev.seats > 0) {
+                        ev.seats--;
+                        seatsP.innerHTML = "<strong>Seats:</strong> " + ev.seats;
+                        status.textContent = "✅ Registered for " + ev.name + "!";
+                        if (ev.seats === 0) {
+                            btn.textContent = "Full";
+                            btn.disabled = true;
+                        }
+                    }
+                });
+
+                card.appendChild(title);
+                card.appendChild(dateP);
+                card.appendChild(seatsP);
+                card.appendChild(btn);
+                container.appendChild(card);
+            });
+
+            status.textContent = "✅ " + eventData.length + " events rendered.";
+        }
+    </script>
+</body>
+</html>

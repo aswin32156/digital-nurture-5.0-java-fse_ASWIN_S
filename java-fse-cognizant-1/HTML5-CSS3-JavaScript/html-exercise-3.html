@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Message with Styling</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f4f4f4; padding: 30px; }
+        #welcomeBanner { background: #007bff; color: white; text-align: center; padding: 60px 20px; border-radius: 12px; max-width: 800px; margin: auto; }
+        #welcomeBanner h1 { font-size: 2.5em; margin-bottom: 15px; }
+        #welcomeBanner p { font-size: 1.2em; margin: 10px 0; }
+        .highlight { background: #ffeb3b; color: #333; padding: 3px 10px; border-radius: 4px; font-weight: bold; display: inline-block; }
+        .offer { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <!-- Welcome Banner using id -->
+    <div id="welcomeBanner">
+        <h1>Welcome to the Community Event Portal</h1>
+        <p>Your gateway to local events, services, and connections.</p>
+        <!-- Inline style for special offer -->
+        <p>Today's <span class="offer">Special Offer:</span> Register for any 3 events and get 1 free!</p>
+        <!-- highlight class for emphasis -->
+        <p><span class="highlight">New members get early access to weekend events!</span></p>
+        <p><span class="highlight">Limited spots available — register now!</span></p>
+    </div>
+
+</body>
+</html>

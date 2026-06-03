@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Async JS, Promises & Async/Await</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f4f4f4; padding: 30px; display: flex; justify-content: center; }
+        .container { max-width: 700px; width: 100%; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; margin-bottom: 20px; }
+        .controls { text-align: center; margin-bottom: 20px; }
+        button { padding: 12px 25px; background: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; margin: 5px; }
+        button:hover { background: #0056b3; }
+        .spinner { display: none; width: 40px; height: 40px; border: 4px solid #ddd; border-top: 4px solid #007bff; border-radius: 50%; animation: spin 1s linear infinite; margin: 20px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .output { background: #e9ecef; padding: 15px; border-radius: 6px; margin-top: 15px; font-family: monospace; white-space: pre-wrap; min-height: 60px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Async JS: Promises & Async/Await</h1>
+
+        <div class="controls">
+            <button onclick="fetchWithPromises()">Fetch with .then()</button>
+            <button onclick="fetchWithAsync()">Fetch with async/await</button>
+        </div>
+
+        <div class="spinner" id="spinner"></div>
+        <div id="output" class="output">Click a button to fetch events.</div>
+    </div>
+
+    <script>
+        function showSpinner() { document.getElementById("spinner").style.display = "block"; }
+        function hideSpinner() { document.getElementById("spinner").style.display = "none"; }
+
+        function fetchWithPromises() {
+            const output = document.getElementById("output");
+            output.className = "output";
+            output.textContent = "Loading...";
+            showSpinner();
+
+            fetch("events.json")
+                .then(function(response) {
+                    if (!response.ok) throw new Error("Network error");
+                    return response.json();
+                })
+                .then(function(data) {
+                    hideSpinner();
+                    let msg = "✅ Events loaded (.then):\n";
+                    data.forEach(function(e) { msg += "  - " + e.name + " (" + e.category + ") [" + e.seats + " seats]\n"; });
+                    output.className = "output success";
+                    output.textContent = msg;
+                })
+                .catch(function(err) {
+                    hideSpinner();
+                    output.className = "output error";
+                    output.textContent = "❌ Error: " + err.message;
+                });
+        }
+
+        async function fetchWithAsync() {
+            const output = document.getElementById("output");
+            output.className = "output";
+            output.textContent = "Loading...";
+            showSpinner();
+
+            try {
+                const response = await fetch("events.json");
+                if (!response.ok) throw new Error("Network error");
+                const data = await response.json();
+                hideSpinner();
+                let msg = "✅ Events loaded (async/await):\n";
+                data.forEach(function(e) { msg += "  - " + e.name + " (" + e.category + ") [" + e.seats + " seats]\n"; });
+                output.className = "output success";
+                output.textContent = msg;
+            } catch (err) {
+                hideSpinner();
+                output.className = "output error";
+                output.textContent = "❌ Error: " + err.message;
+            }
+        }
+    </script>
+</body>
+</html>
